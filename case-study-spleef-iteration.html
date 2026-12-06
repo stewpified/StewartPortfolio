@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spleef But Better — Iteration — Payton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar__title">PAYTON<span style="color:var(--accent)">_</span>DEV</span>
+  <button class="topbar__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</div>
+
+<div class="shell">
+  <nav class="sidebar" aria-label="Primary">
+    <div class="sidebar__brand">
+      <p class="sidebar__brand-title">PAYTON<span style="color:var(--accent)">_</span>DEV</p>
+      <span class="sidebar__brand-sub">gameplay & systems designer</span>
+    </div>
+    <ul class="sidebar__nav">
+      <li><a class="sidebar__link" href="index.html"><span>home</span></a></li>
+      <li><a class="sidebar__link" href="ue5.html"><span>ue5</span></a></li>
+      <li><a class="sidebar__link is-active" href="uefn.html"><span>uefn</span></a></li>
+      <li><a class="sidebar__link" href="game-art.html"><span>game art</span></a></li>
+      <li><a class="sidebar__link" href="resume.html"><span>resume</span></a></li>
+      <li><a class="sidebar__link" href="contact.html"><span>contact</span></a></li>
+    </ul>
+    <div class="sidebar__footer">
+      <div class="sidebar__status">
+        <span class="sidebar__status-dot"></span>
+        currently building in UE5
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <a class="back-link" href="uefn.html">back to uefn</a>
+
+    <div class="page-header">
+      <span class="eyebrow">// case study</span>
+      <h1>Spleef But Better</h1>
+      <p class="case-code mono">island code <strong>8232-8944-3888</strong></p>
+      <p>A new take on the classic minigame, Spleef — 30+ minigames, randomized map selection, custom levels, an hourly cosmetic shop, seasonal events, and more.</p>
+      <div class="case-cta">
+        <a class="btn btn--primary" href="https://www.fortnite.com/@stewpified/8232-8944-3888" target="_blank" rel="noopener">Visit Island Page</a>
+        <a class="btn btn--ghost" href="https://play.fn.gg/island/8232-8944-3888" target="_blank" rel="noopener">Play Now</a>
+      </div>
+    </div>
+
+    <nav class="case-tabs" aria-label="Case study sections">
+      <a href="case-study-spleef.html">Overview</a>
+      <a class="is-active" href="case-study-spleef-iteration.html" aria-current="page">Iteration</a>
+    </nav>
+
+    <div class="content-section">
+      <h2>How It Came Together</h2>
+      <p>The Overview shows what's in the island. This tab covers how the December 2026 update was made: what I asked for, what we tried, what broke, and what changed because of it.</p>
+      <p>I built this update in collaboration with Claude, an AI coding agent working directly in my UEFN project. I owned the design and every call on look, pricing and rules, and I playtested each change. Claude investigated through the editor's Python API and logs, wrote the Verse and widget changes, built tooling for art and meshes, and handed each change back with a short list of things to check in a live session. Several workstreams often ran at once against the same open editor, so we settled on a few house rules early:</p>
+      <ul>
+        <li>Back up before every change, with an undo script beside it.</li>
+        <li>Re-read shared files before writing, and save only the assets you touched.</li>
+        <li>Verify every save on disk. Early on, scripted edits that weren't marked as modified were silently lost when the editor restarted.</li>
+        <li>Never accept UEFN's automatic validation fix-up (more on that below).</li>
+        <li>Nothing is done until it has been seen in a live session.</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2>Minigame Vote &amp; Item Drops</h2>
+
+      <h3>Padding the vote icons</h3>
+      <p>Some of the 30 minigame icons ran right up to the edges of their vote cards and created tangents. Every icon was re-padded to the same margin and re-imported, without touching the vote widget itself.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/mode-icons-before-after.jpg" alt="All 30 minigame icons before and after, with the after set given the same margin on every side">
+        <figcaption>Before (left) and after (right): the same margin on every icon</figcaption>
+      </figure>
+
+      <h3>Dance Off gets the loot roll</h3>
+      <p>Dance Off used to skip the loot roll and hand out impulse grenades on a timer. I switched it to the loot roll and dropped the grenades. Removing the Boogie Bombs was on the table too, but I kept them: they're what makes Dance Off special.</p>
+
+      <h3>Explosives in The Pillars and Item Party</h3>
+      <p>I wanted the two timed-drop modes to get louder: rocket launchers, grenade launchers, the Plasma Cannon and rocket ammo in the pool, and no more infinite ammo. Both modes now switch everyone to an explosives class at GO! and back again after the round. Rocket ammo drops one shot at a time and is weighted by repeating its entry, so it shows up often without crowding out the weapons.</p>
+      <p>One launcher turned out to be disallowed in UEFN, which only surfaced when a push failed validation. The editor offered an automatic fix-up. It removed the launcher, but it also silently reset twelve devices that use custom widgets, and the lobby's floating indicator pills went invisible. We restored all twelve, put the Swarmstrike in the banned launcher's slot, and made "never accept the fix-up" a standing rule.</p>
+
+      <h3>Timer HUD vs. GO!</h3>
+      <p>In those same modes the drop timer appeared while the countdown still read GO!, and the two overlapped. The timer now waits for a flag the countdown holds until its pop-out animation finishes, so the first drop lands about 1.4 seconds later and the screen stays clean.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Round Flow &amp; Level</h2>
+
+      <h3>Loading The Pillars on demand, then rolling it back</h3>
+      <p>The optimization audit found 4,631 breakable blocks always loaded and drawn, including the 1,971 that make up The Pillars even while another mode was playing. We moved the pillars into a data layer that loads only when The Pillars wins the vote, replays its layout sequence so the blocks snap into place, and unloads after the round.</p>
+      <p>In a live session I fell straight through the pillars while my test players stood on them without issue. The server had loaded the blocks, but my client's collision hadn't streamed in yet, and test players run on the server. With the update going out that night, we reverted to always-loaded pillars. Doing it properly needs a check that every client has finished loading, so it's parked for a future update.</p>
+
+      <h3>Spectators see the winner</h3>
+      <p>I wanted eliminated players and spectators to see the winner's fanfare. They already could, but the "While you wait" menu could cover it, so that menu now hides when the round ends.</p>
+
+      <h3>The teleport watchdog</h3>
+      <p>After a rift launched me about 200 m into the air, the log reported that I'd unexpectedly left the arena. That message comes from a log-only watchdog that flags any big jump the game didn't cause, and it didn't affect the round. I kept it as is, since it's far more useful for tracing reset bugs than it is noisy.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Cosmetic Shop &amp; Economy</h2>
+
+      <h3>Reworking Blockbits</h3>
+      <p>Blockbits used to trickle in from breaking blocks and from time played. I changed the rewards to 100 for a win and 10 per elimination, with nothing for blocks, and turned off the playtime grants. The old stat-based system now only carries existing balances into the new Verse save data, and players who had supported the island with V-Bucks get a one-time 2,000 Blockbits thank-you, checked to pay out exactly once per player.</p>
+
+      <h3>Bundles, v1 to v2</h3>
+      <p>My brief for the first bundles was wide banners instead of cards, V-Bucks pricing only, and three offers: a Holiday bundle with every holiday cosmetic that isn't in the advent calendar plus 1,000 bonus Blockbits, three Legendary fanfares at a discount, and three Rare-or-better trails. The first version shipped as a scrolling list of banners.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/shop-bundles-v1.jpg" alt="First version of the bundles: three stacked wide banners for the Holiday, Fanfare and Trail bundles">
+        <figcaption>v1: three stacked banners</figcaption>
+      </figure>
+      <p>I then redesigned the tab on my design canvas and it was rebuilt to match, with my V-Bucks icon on every price. Two ticket packs joined it, and later an Espionage bundle at 350 V-Bucks. Because a ticket wins the mode vote outright, Epic counts tickets as a gameplay advantage, so I chose to label those offers as affecting gameplay rather than pull them.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/shop-bundles.jpg" alt="Redesigned bundles tab with six offers in a two-column layout, including the Espionage bundle">
+        <figcaption>v2: the redesigned Bundles tab</figcaption>
+      </figure>
+
+      <h3>A bigger hourly shop</h3>
+      <p>With about 40 cosmetics in the shop pool, eight items an hour wasn't enough. I chose 16 items an hour, reached by scrolling rather than page arrows. A featured bundle row with section headings was tried in the middle of the scroll, but it didn't fit the page, so it came out and the tab became one continuous grid of 16 cards.</p>
+
+      <h3>Purchases by the rules</h3>
+      <p>A rules audit caught three transaction issues before publishing: Blockbits packs weren't marked as consumed after purchase, V-Bucks items unlocked before Epic confirmed the sale, and a secret code handed out tickets. All three were fixed. Epic's own purchase pages were also updated to show the same pack art as the in-game shop.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Trails</h2>
+
+      <h3>Five new mesh trails</h3>
+      <p>My ask was five trails made of real meshes: Blockbits coins, the numbers 6 and 7, crowns, stars and billiard balls. They follow the pipeline built for the Christmas prop trails. Python scripts drive Blender to model each prop, scale it to a consistent size with a centered pivot, and color it from one shared palette texture, so all ten prop trails share a single material. In UEFN, each trail copies an existing Niagara system and changes only its mesh list and scale, and its shop icon is drawn by script to match the existing set.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/trails-mesh-lineup.jpg" alt="Lineup of the new trail props with triangle counts from 40 to 356">
+        <figcaption>The new props, with triangle counts</figcaption>
+      </figure>
+
+      <h3>Clearing LOD warnings</h3>
+      <p>After import, publish validation warned about level-of-detail overrides on the new meshes. Seven were fixed by resetting the override. The crown and coin had already been given auto-generated LODs by the editor, which simplifies them slightly on Low and Medium settings.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Victory Fanfares</h2>
+
+      <h3>The clipping audit</h3>
+      <p>I spotted the Y in the Snowfall fanfare's VICTORY cut off at the edge. A check of all 20 fanfares at the time found the same clipped last letter on four more, plus light rays and a spotlight beam hitting the edge of the texture on two others. Every one was re-exported with room to spare.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/fanfare-clipping-before-after.jpg" alt="Christmas Star and Last Block Standing fanfares before and after, with light rays and the spotlight beam no longer cut off">
+        <figcaption>Before (left) and after (right): rays and beams no longer stop at a hard edge</figcaption>
+      </figure>
+
+      <h3>Espionage and meme sets</h3>
+      <p>The ten newest fanfares were designed on my design canvas and built in one pass per set: rendered to layered textures, imported, and registered as cosmetics. I assigned where each one lives. Access Granted, Decrypted and Six Seven are secret-code rewards, three espionage fanfares became the Espionage bundle, and the rest went into the shop.</p>
+      <p>Two texture problems showed up along the way. UEFN auto-imported a bluish layer as a normal map, which washed out Ornament Pop's purple bauble, so the import step now forces color textures to sRGB. Gift Wrap's name tag also overflowed with long player names, fixed by left-aligning the name when the padding is uneven.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/fanfare-texture-fixes-before-after.jpg" alt="Ornament Pop and Gift Wrap fanfares before and after: the purple bauble regains its color and a long player name fits inside the tag">
+        <figcaption>Before (left) and after (right): bauble color and long-name fit</figcaption>
+      </figure>
+
+      <h3>The secret code reward card</h3>
+      <p>The reward card squished wide fanfares into a square frame. It now carries two images, one wide and one square, and shows whichever fits the reward. On controller, the Collect button didn't take focus when the card popped up, so focus is now set once the card has finished appearing.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Advent Calendar</h2>
+      <p>The first plan was a physical calendar board in the lobby. I scrapped that for a fireplace with gifts and kept the calendar as a menu. It started as 14 days from December 12, and I extended it to 21 days starting December 5, with a double-width card on every seventh day.</p>
+      <p>The six calendar cosmetics are spread two per week, with the better one on each big card, and Blockbits and tickets fill the other days, rising toward Christmas. The dates and week labels were re-laid out to match, and new tiles were cloned from the hand-tuned originals rather than rebuilt, so earlier tweaks carried over. Calendar cosmetics are kept out of both the shop and the Holiday bundle.</p>
+      <div class="carousel" data-carousel>
+        <div class="carousel__track carousel__track--fit" style="aspect-ratio: 16 / 9;">
+          <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous image" data-carousel-prev>‹</button>
+          <div class="carousel__slides">
+            <img class="carousel__slide is-active" src="assets/spleef/advent-calendar-locked-in-uefn.jpg" alt="The 21-day advent calendar in UEFN during testing, with most days still wrapped">
+            <img class="carousel__slide" src="assets/spleef/advent-calendar-in-uefn.jpg" alt="The same calendar with several days opened, showing each day's gift">
+          </div>
+          <button class="carousel__arrow carousel__arrow--next" aria-label="Next image" data-carousel-next>›</button>
+        </div>
+        <div class="carousel__dots" data-carousel-dots></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>UI Consistency &amp; Controller Support</h2>
+
+      <h3>B/Esc on every close button</h3>
+      <p>On controller, Daily Rewards only said "Close" with no hint that B would do it. An audit of every menu added the live Back-key icon to the four that lacked it (Daily Rewards, the advent calendar, the pin pad and the Supervote popup) and wired B to close Supervote without spending a ticket.</p>
+
+      <h3>One ticket icon</h3>
+      <p>Daily Rewards and the advent calendar used an older, flat ticket, and the star on the main ticket poked past its edge. Every ticket on the island now uses the gold-star ticket, with the star kept inside.</p>
+      <figure class="case-media case-media--narrow">
+        <img src="assets/spleef/ticket-icon-before-after.jpg" alt="Ticket icons before and after: the star now stays inside the ticket, and the flat daily-reward tickets are replaced with the gold-star ticket">
+        <figcaption>Before (left) and after (right)</figcaption>
+      </figure>
+
+      <h3>Locker fixes</h3>
+      <p>On first open, some locker tiles showed the wrong cosmetic. Icons load in the background, and the tile's default image was a real fanfare that could finish loading after the correct icon and cover it. Defaults are now a blank placeholder. The locker's info line also ran off the card for fanfares, so the caption was shortened to fit.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Optimization &amp; Publishing</h2>
+
+      <h3>Mobile and low-end pass</h3>
+      <p>I asked for a full optimization plan to keep the island viable on phones and older hardware. The audit found the island well within the memory limit at 64.7 of 300 MiB, and pinned down the real runtime costs: always-drawn arena blocks, uncompressed 2048 px UI art, and HUD loops rewriting widgets up to ten times a second. I chose the texture pass first. 41 textures were capped (icon arrays at 512, large UI art at 1024, and a 4096 marble texture down to 1024), and mipmaps were added where art appears in the world.</p>
+      <p>The device room has 88 label billboards that only exist to organize the editor. A data layer would still have packed them into the island, so instead they were flagged Editor Only, a setting UEFN hides but Python can set. I confirmed in a session that they were gone, and the memory estimate dropped to 62.4 MiB.</p>
+
+      <h3>Rules audit and final check</h3>
+      <p>With weeks of new content added, I asked for a full pass against Epic's rules. Beyond the purchase fixes above, it flagged that island descriptions can't mention earning rewards. The final pre-publish check confirmed that Verse built clean, every custom widget was intact, prices and codes were correct and all 21 advent days were in place. It then cleared the last validation errors by deleting three unused assets, ending at zero errors.</p>
+    </div>
+
+    <nav class="case-nav" aria-label="Case study pages">
+      <a href="case-study-spleef.html">← Back: Overview</a>
+      <span></span>
+    </nav>
+
+    <div class="case-cta" style="margin-top:40px;">
+      <a class="btn btn--primary" href="https://www.fortnite.com/@stewpified/8232-8944-3888" target="_blank" rel="noopener">Visit Island Page</a>
+      <a class="btn btn--ghost" href="https://play.fn.gg/island/8232-8944-3888" target="_blank" rel="noopener">Play Now</a>
+    </div>
+
+    <a class="back-link" href="uefn.html" style="margin-top:24px;">back to uefn</a>
+
+    <footer class="site-footer">
+      © <span id="year"></span> Payton — built with HTML, CSS &amp; a lot of Blueprint debugging.
+    </footer>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1284,3 +1284,48 @@ footer.site-footer {
     padding: 88px 24px 60px;
   }
 }
+
+/* =========================================================
+   Case study tabs (e.g. Overview / Iteration)
+   Two linked pages sharing one header; the active tab
+   inverts like the rest of the site's active chrome.
+   ========================================================= */
+.case-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.case-tabs a {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 22px;
+  margin-right: -1px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: var(--panel);
+  color: var(--text-dim);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.case-tabs a:hover { color: var(--accent-warm); }
+
+.case-tabs a.is-active {
+  background: var(--border);
+  color: var(--bg);
+}
+
+/* Sub-steps inside a case study section (Iteration log) */
+.content-section h3 {
+  font-size: 0.95rem;
+  margin: 30px 0 10px;
+  color: var(--text);
+}
+
+.content-section h2 + h3 { margin-top: 0; }
+
+/* Smaller standalone image (tall or low-res UI shots) */
+.case-media--narrow { max-width: 420px; }
