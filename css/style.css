@@ -1293,6 +1293,7 @@ footer.site-footer {
 .case-tabs {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px;
   margin: 0 0 40px;
   border-bottom: 1px solid var(--border);
 }
@@ -1303,7 +1304,6 @@ footer.site-footer {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 10px 22px;
-  margin-right: -1px;
   border: 1px solid var(--border);
   border-bottom: none;
   background: var(--panel);
