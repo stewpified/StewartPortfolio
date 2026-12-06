@@ -44,12 +44,17 @@
       <span class="eyebrow">// case study</span>
       <h1>Spleef But Better</h1>
       <p class="case-code mono">island code <strong>8232-8944-3888</strong></p>
-      <p>A new take on the classic minigame, Spleef — 30+ minigames, randomized map selection, custom levels, and more.</p>
+      <p>A new take on the classic minigame, Spleef — 30+ minigames, randomized map selection, custom levels, an hourly cosmetic shop, seasonal events, and more.</p>
       <div class="case-cta">
         <a class="btn btn--primary" href="https://www.fortnite.com/@stewpified/8232-8944-3888" target="_blank" rel="noopener">Visit Island Page</a>
         <a class="btn btn--ghost" href="https://play.fn.gg/island/8232-8944-3888" target="_blank" rel="noopener">Play Now</a>
       </div>
     </div>
+
+    <nav class="case-tabs" aria-label="Case study sections">
+      <a class="is-active" href="case-study-spleef.html" aria-current="page">Overview</a>
+      <a href="case-study-spleef-iteration.html">Iteration</a>
+    </nav>
 
     <figure class="case-media">
       <img src="assets/spleef/cover.jpg" alt="Spleef But Better cover art">
@@ -57,8 +62,33 @@
 
     <div class="content-section">
       <h2>Overview</h2>
-      <p>Spleef But Better is an island created in UEFN and published on Fortnite servers. Playable with island code <span class="mono">8232-8944-3888</span>, it features a randomized loadout system with custom UI animations to announce what players receive. Additionally, 11 minigames have been added via a player vote, with more in the works.</p>
-      <p>If you don't know what Spleef is, it's a game where players break the floor beneath their opponents, aiming to drop them out of bounds and eliminate them. The origins of the game go back to Minecraft servers, but I've reimagined the classic minigame into a brand new experience with a Fortnite twist.</p>
+      <p>Spleef But Better is an island created in UEFN and published on Fortnite servers. If you don't know what Spleef is, it's a game where players break the floor beneath their opponents, aiming to drop them out of bounds and eliminate them. The origins of the game go back to Minecraft servers, but I've reimagined the classic minigame into a brand new experience with a Fortnite twist: every round, players vote on one of 30+ minigames, roll a randomized loadout, and fight to be the last one standing.</p>
+      <p>Since launch, the island has grown into a live game with its own progression and collectibles: an hourly cosmetic shop, a Blockbits currency earned through play, 20 trails, 30 victory fanfares, secret codes, and a 21-day holiday advent calendar. All of it runs on custom Verse systems and UMG widgets, and all of it has to fit inside Fortnite's mobile memory budget and Epic's creator rules.</p>
+      <p>This tab covers what's in the island. The <a href="case-study-spleef-iteration.html" style="text-decoration:underline;">Iteration</a> tab goes deeper into how each system was built, reworked and tested.</p>
+      <div class="hero__tags">
+        <span class="tag">Verse</span>
+        <span class="tag">UEFN</span>
+        <span class="tag">UMG Widget Design</span>
+        <span class="tag">Niagara VFX</span>
+        <span class="tag">Blender + Python</span>
+        <span class="tag">Level Design</span>
+        <span class="tag">Economy Design</span>
+        <span class="tag">Optimization</span>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>At a Glance</h2>
+      <ul>
+        <li>30+ minigames picked by player vote, with Supervote tickets to lock in a choice</li>
+        <li>An animated loot roll that deals randomized loadouts, plus timed item drops in The Pillars and Item Party</li>
+        <li>A round reset system that rebuilds the arena and resets every player between rounds</li>
+        <li>An hourly cosmetic shop with 16 items, showing the same rotation on every server</li>
+        <li>Six bundles and five Blockbits packs sold for V-Bucks, built to Epic's transaction rules</li>
+        <li>20 trails, ten of them custom 3D mesh trails, and 30 victory fanfares seen by the whole lobby</li>
+        <li>Secret codes and a 21-day advent calendar with a gift every day</li>
+        <li>Full controller support with live input hints on every menu</li>
+      </ul>
     </div>
 
     <div class="content-section">
@@ -70,12 +100,114 @@
     </div>
 
     <div class="content-section">
+      <h2>Vote, Roll, Spleef</h2>
+      <p>Each round starts with a vote. Three minigames are drawn from a pool of 30+, from Hammer Time and Dodgeball to The Pillars, Item Party and Dance Off, and players vote on what comes next. Spending a ticket on a Supervote wins the vote outright. The winning mode sets the rules: most modes run the loot roll, an animated reveal that deals each player a randomized loadout, while others skip it for a fixed kit.</p>
+      <p>The Pillars and Item Party add timed item drops on top. Every 7 or 5 seconds players receive a random item from a pool of 39 or 43, including rocket launchers, the Plasma Cannon and rocket ammo. In those two modes everyone switches to a class without infinite ammo at GO!, so explosives stay a resource instead of spam. Dance Off keeps its own twist with a steady supply of Boogie Bombs.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/vote-widget-designer.jpg" alt="Vote widget in the UEFN widget designer, showing three mode cards with vote counts and Supervote buttons">
+        <figcaption>The vote widget in the UEFN designer, with a Supervote button under each mode</figcaption>
+      </figure>
+    </div>
+
+    <div class="content-section">
+      <h2>Round Reset System</h2>
+      <p>Spleef destroys its own level, so every round needs a clean slate. A round ends the moment one player is left standing, tracked by eliminations. A Verse game manager then runs the reset: it reverts every player's class and loadout, restores the breakable floors (more than 4,600 blocks across the arenas) through level sequences and runtime data layers, and brings everyone back for the next vote.</p>
+      <p>The winner's victory fanfare plays for the whole lobby, including eliminated players and spectators, and the "While you wait" menu tucks itself away at round end so it never covers the moment. For debugging, a watchdog logs any teleport the game didn't cause, which makes reset bugs easy to trace from the editor log.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/gameplay-02-arena-aerial.png" alt="Aerial view of the tile-destruction arena mid-round">
+        <figcaption>An arena mid-round, before the reset rebuilds it</figcaption>
+      </figure>
+    </div>
+
+    <div class="content-section">
       <h2>UI Showcase</h2>
       <p>Video walkthrough of the custom UI animations, including the loadout-reveal sequence.</p>
       <div class="yt-embed">
         <iframe src="https://www.youtube.com/embed/TjXabfGgavM" title="Spleef But Better — UI Showcase" allowfullscreen></iframe>
       </div>
       <p>This short video shows an example of the UI animations I built in action during test gameplay. These animations were achieved entirely through the use of widgets, materials, and creative devices with zero code.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Cosmetic Shop &amp; Blockbits</h2>
+      <p>The cosmetic shop has three tabs. Cosmetics shows 16 items that rotate every hour. The picks are seeded from the hour itself, so every server shows the same shop and players can tell their friends what's in it. Bundles holds wide banner offers, and Get Blockbits sells five currency packs.</p>
+      <p>Blockbits are earned by playing, 100 for a win and 10 per elimination, and saved per player with Verse persistence. V-Bucks offers follow Epic's transaction rules: items unlock only after Epic confirms the purchase, currency packs are consumed once they're credited, and bundles pay back Blockbits for anything a player already owns.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/shop-bundles.jpg" alt="Bundles tab with Holiday, Fanfare, Trail and Espionage bundles and two ticket packs, each priced in V-Bucks">
+        <figcaption>The Bundles tab: six wide banner offers, including the Espionage bundle</figcaption>
+      </figure>
+      <figure class="case-media">
+        <img src="assets/spleef/shop-blockbits-packs.jpg" alt="Five Blockbits packs from 300 to 8,500 Blockbits, next to the cosmetic purchase popup">
+        <figcaption>Blockbits packs and the purchase popup (designer preview)</figcaption>
+      </figure>
+    </div>
+
+    <div class="content-section">
+      <h2>Trails</h2>
+      <p>Players can equip one of 20 trails. Ten are classic cube trails. The other ten are custom 3D props that tumble out behind the player: snowflakes, peppermints, coal, Santa hats and gifts for the holidays, plus Blockbits coins, 6s and 7s, crowns, stars and billiard balls.</p>
+      <p>The props are generated by Python scripts run in Blender. Each mesh is built at a consistent scale with a centered pivot and colored from one shared 64×64 palette texture, so every prop trail uses a single material. The newest props range from 40 to 356 triangles, which keeps a screen full of them cheap on mobile. In UEFN, each trail is a Niagara mesh emitter that picks a random prop for every particle.</p>
+      <div class="carousel" data-carousel>
+        <div class="carousel__track carousel__track--fit" style="aspect-ratio: 1600 / 978;">
+          <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous image" data-carousel-prev>‹</button>
+          <div class="carousel__slides">
+            <img class="carousel__slide is-active" src="assets/spleef/trails-mesh-lineup.jpg" alt="Lineup of low-poly trail props with triangle counts: Blockbit coin, 6, 7, crown, star and four billiard balls">
+            <img class="carousel__slide" src="assets/spleef/trails-mesh-scatter.jpg" alt="Scatter render of many trail props tumbling at random angles">
+          </div>
+          <button class="carousel__arrow carousel__arrow--next" aria-label="Next image" data-carousel-next>›</button>
+        </div>
+        <div class="carousel__dots" data-carousel-dots></div>
+      </div>
+      <figure class="case-media">
+        <img src="assets/spleef/trail-icons.jpg" alt="Shop icons for the Blockbits, Six Seven, Crowns, Stars and Billiards trails">
+        <figcaption>Shop icons for the five newest trails</figcaption>
+      </figure>
+    </div>
+
+    <div class="content-section">
+      <h2>Victory Fanfares</h2>
+      <p>The winner of each round gets a victory fanfare: a full-screen banner with their name, shown to every player in the match. There are 30 to collect across themed sets, from holiday banners to an espionage set (Access Granted, Classified, Mission Complete) and a meme set (Six Seven, I'm the King!, Boxed Like a Fish, Dogwater, GG Bot Lobby).</p>
+      <p>Each fanfare starts as a layered design, gets rendered into textures by a scripted pipeline, and is assembled in UEFN from Python, so a whole set goes from design to in-game in one pass. Every banner is tested with long player names to make sure nothing clips.</p>
+      <figure class="case-media">
+        <img src="assets/spleef/fanfares-espionage.jpg" alt="Five espionage-themed victory banners: Access Granted, Classified, Infiltrator, Decrypted and Transmission">
+        <figcaption>The espionage set</figcaption>
+      </figure>
+      <figure class="case-media">
+        <img src="assets/spleef/fanfares-meme.jpg" alt="Five meme-themed victory banners: Six Seven, I'm the King, Boxed Like a Fish, Dogwater and GG Bot Lobby">
+        <figcaption>The meme set</figcaption>
+      </figure>
+    </div>
+
+    <div class="content-section">
+      <h2>Secret Codes &amp; Advent Calendar</h2>
+      <p>For the holidays, a 21-day advent calendar runs from December 5 to Christmas. A new gift unlocks every day, mixing Blockbits and tickets with six exclusive cosmetics, and every seventh day gets a double-width card for the week's best gift. Calendar cosmetics never appear in the shop, so they stay special.</p>
+      <div class="carousel" data-carousel>
+        <div class="carousel__track carousel__track--fit" style="aspect-ratio: 16 / 9;">
+          <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous image" data-carousel-prev>‹</button>
+          <div class="carousel__slides">
+            <img class="carousel__slide is-active" src="assets/spleef/advent-calendar-design.jpg" alt="Countdown to Christmas advent calendar with 21 gift-wrapped day cards and wide cards on days 7, 14 and 21">
+            <img class="carousel__slide" src="assets/spleef/advent-calendar-in-uefn.jpg" alt="The advent calendar in UEFN with several days opened, showing Blockbits, tickets, a trail and the Christmas Star fanfare">
+          </div>
+          <button class="carousel__arrow carousel__arrow--next" aria-label="Next image" data-carousel-next>›</button>
+        </div>
+        <div class="carousel__dots" data-carousel-dots></div>
+      </div>
+      <p style="margin-top:24px;">A pin pad in the lobby takes secret codes that unlock exclusive fanfares and trails. The reward card shows wide fanfares and square trail icons at their proper shape, and the Collect button takes controller focus as soon as it appears.</p>
+      <figure class="case-media case-media--narrow">
+        <img src="assets/spleef/secret-code-card.jpg" alt="Secret code card reading Code Accepted, with the Dark Trail unlocked and a Collect button">
+        <figcaption>A secret code reward</figcaption>
+      </figure>
+    </div>
+
+    <div class="content-section">
+      <h2>Locker &amp; Menu Polish</h2>
+      <p>Owned cosmetics live in the Locker, where players preview and equip trails and fanfares. Every menu on the island works on keyboard and controller: Q/E or the shoulder buttons switch tabs, Z/C or the triggers turn pages, and every close button shows a live B/Esc hint that matches the player's device. Pop-ups take Back as Cancel, so one press never closes two screens.</p>
+      <p>Polish passes keep the art consistent too. All 30 vote icons share the same padding, one ticket icon is used everywhere, and cosmetic icons load behind a blank placeholder so a slow texture never flashes the wrong item.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Performance &amp; Publishing</h2>
+      <p>The island is built to run on phones and low-end hardware. An optimization pass capped 41 oversized textures, stripped 88 editor-only label billboards out of the published island, and brought the memory estimate to 62.4 MiB of Fortnite's 300 MiB budget. New meshes ship with clean LOD settings so they pass publish validation.</p>
+      <p>Before the December update, the island went through a full audit against Epic's creator and transaction rules, covering V-Bucks offers, gameplay-affecting items, secret code rewards and the island description, then a final pre-publish check that ended with zero validation errors.</p>
     </div>
 
     <div class="carousel-row">
@@ -110,6 +242,11 @@
         <div class="carousel__dots" data-carousel-dots></div>
       </div>
     </div>
+
+    <nav class="case-nav" aria-label="Case study pages">
+      <span></span>
+      <a href="case-study-spleef-iteration.html">Next: Iteration →</a>
+    </nav>
 
     <div class="case-cta" style="margin-top:40px;">
       <a class="btn btn--primary" href="https://www.fortnite.com/@stewpified/8232-8944-3888" target="_blank" rel="noopener">Visit Island Page</a>
